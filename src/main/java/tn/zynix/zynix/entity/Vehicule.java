@@ -1,0 +1,54 @@
+package tn.zynix.zynix.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+import tn.zynix.zynix.entity.enums.CategorieVehicle;
+import tn.zynix.zynix.entity.enums.StatutVehicle;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+@Entity
+@Table(name = "vehicule")
+@Getter @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Vehicule {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idVehicule;
+
+    private String immatriculation;
+    private String marque;
+    private String modele;
+
+    @Enumerated(EnumType.STRING)
+    private CategorieVehicle categorie;
+
+    private BigDecimal tarifJournalier;
+
+    @Enumerated(EnumType.STRING)
+    private StatutVehicle statut;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_agence")
+    private Agence agence;
+
+    // PERSIST pour propager l'enregistrement des maintenances liées
+    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    private List<Maintenance> maintenances = new ArrayList<>();
+
+    // ManyToMany avec Equipement (Propriétaire de la relation via la table de jointure)
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "vehicule_equipement",
+            joinColumns = @JoinColumn(name = "id_vehicule"),
+            inverseJoinColumns = @JoinColumn(name = "id_equipement")
+    )
+    private Set<Equipement> equipements = new HashSet<>();
+
+    @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
+    private List<Reservation> reservations = new ArrayList<>();
+}
