@@ -4,6 +4,7 @@ import tn.zynix.zynix.entity.Reservation;
 import tn.zynix.zynix.repository.ReservationRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -44,5 +45,15 @@ public class ReservationService implements IReservationService {
     @Override
     public List<Reservation> rechercher(String keyword) {
         return reservationRepository.findAll();
+    }
+
+    @Override
+    public List<Reservation> findReservationsClientVehiculeEntreDates(
+            Long idClient,
+            Long idVehicule,
+            LocalDate dateDebut,
+            LocalDate dateFin) {
+        return reservationRepository.findByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                idClient, idVehicule, dateDebut, dateFin);
     }
 }

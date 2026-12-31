@@ -1,10 +1,12 @@
 
 package tn.zynix.zynix.controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.zynix.zynix.entity.Reservation;
 import tn.zynix.zynix.Service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -51,5 +53,15 @@ public class ReservationController {
     @GetMapping("/rechercher")
     public List<Reservation> rechercher(@RequestParam String keyword) {
         return reservationService.rechercher(keyword);
+    }
+
+    // Requête keyword : réservations d'un client pour un véhicule dont dateFin est entre deux dates, triées DESC
+    @GetMapping("/client-vehicule")
+    public List<Reservation> findReservationsClientVehiculeEntreDates(
+            @RequestParam Long idClient,
+            @RequestParam Long idVehicule,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return reservationService.findReservationsClientVehiculeEntreDates(idClient, idVehicule, dateDebut, dateFin);
     }
 }

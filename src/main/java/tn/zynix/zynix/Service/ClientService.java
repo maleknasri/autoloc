@@ -1,5 +1,7 @@
 package tn.zynix.zynix.Service;
 
+import org.springframework.data.domain.PageRequest;
+import tn.zynix.zynix.dto.TopClientDTO;
 import tn.zynix.zynix.entity.Client;
 import tn.zynix.zynix.repository.ClientRepository;
 import org.springframework.stereotype.Service;
@@ -49,5 +51,10 @@ public class ClientService implements IClientService {
         }
 
         clientRepository.deleteById(id);
+    }
+
+    @Override
+    public List<TopClientDTO> findTop5Clients() {
+        return clientRepository.findTopClientsByReservations(PageRequest.of(0, 5));
     }
 }

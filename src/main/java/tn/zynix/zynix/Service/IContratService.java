@@ -14,4 +14,8 @@ public interface IContratService {
     Contrat updateContrat(Contrat contrat);
 
     void deleteContrat(Long id);
+
+    List<Contrat> findContratsByClientNomAndPrenom(String nom, String prenom);
+
+    List<Contrat> findContratsExpirantSousNHeures(int heures);
 }

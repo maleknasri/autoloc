@@ -1,10 +1,12 @@
 
 package tn.zynix.zynix.Service;
 
+import tn.zynix.zynix.dto.ChiffreAffairesAgenceDTO;
 import tn.zynix.zynix.entity.Agence;
 import tn.zynix.zynix.repository.AgenceRepository;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -52,5 +54,15 @@ public class AgenceService implements IAgenceService {
         }
 
         Ar.deleteById(id);
+    }
+
+    @Override
+    public List<Agence> findAgencesAvecContratSuperieurA(BigDecimal montant) {
+        return Ar.findDistinctByVehiculesReservationsContratMontantTotalGreaterThan(montant);
+    }
+
+    @Override
+    public List<ChiffreAffairesAgenceDTO> getChiffreAffairesParAgence() {
+        return Ar.findChiffreAffairesParAgence();
     }
 }

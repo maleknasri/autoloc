@@ -8,7 +8,9 @@ import tn.zynix.zynix.repository.AgenceRepository;
 import org.springframework.transaction.annotation.Transactional;
 import tn.zynix.zynix.repository.EquipementRepository;
 import tn.zynix.zynix.entity.Equipement;
+import tn.zynix.zynix.entity.enums.CategorieVehicle;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -118,5 +120,14 @@ public class VehiculeService implements IVehiculeService {
         v.getEquipements().remove(e);
 
         return vehiculeRepository.save(v);
+    }
+
+    @Override
+    public List<Vehicule> findVehiculesDisponibles(
+            String ville,
+            CategorieVehicle categorie,
+            LocalDate dateDebut,
+            LocalDate dateFin) {
+        return vehiculeRepository.findVehiculesDisponibles(ville, categorie, dateDebut, dateFin);
     }
 }

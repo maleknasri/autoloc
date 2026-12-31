@@ -50,4 +50,14 @@ public class ContratService implements IContratService {
 
         contratRepository.deleteById(id);
     }
+
+    @Override
+    public List<Contrat> findContratsByClientNomAndPrenom(String nom, String prenom) {
+        return contratRepository.findByReservationClientNomAndReservationClientPrenom(nom, prenom);
+    }
+
+    @Override
+    public List<Contrat> findContratsExpirantSousNHeures(int heures) {
+        return contratRepository.findContratsExpirantSousNHeures(heures);
+    }
 }

@@ -46,4 +46,19 @@ public class ContratController {
     public void deleteContrat(@PathVariable Long id) {
         contratService.deleteContrat(id);
     }
+
+    // Requête keyword : contrats d'un client par nom et prénom
+    @GetMapping("/client")
+    public List<Contrat> findContratsByClientNomAndPrenom(
+            @RequestParam String nom,
+            @RequestParam String prenom) {
+        return contratService.findContratsByClientNomAndPrenom(nom, prenom);
+    }
+
+    // Requête JPQL : contrats arrivant à échéance sous N heures
+    @GetMapping("/expirant")
+    public List<Contrat> findContratsExpirantSousNHeures(
+            @RequestParam(defaultValue = "48") int heures) {
+        return contratService.findContratsExpirantSousNHeures(heures);
+    }
 }

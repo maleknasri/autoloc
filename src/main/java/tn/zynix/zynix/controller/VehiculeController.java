@@ -1,10 +1,13 @@
 
 package tn.zynix.zynix.controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.zynix.zynix.entity.Vehicule;
+import tn.zynix.zynix.entity.enums.CategorieVehicle;
 import tn.zynix.zynix.Service.IVehiculeService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -69,5 +72,15 @@ public class VehiculeController {
             @PathVariable Long idEquipement) {
 
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    // Requête JPQL : véhicules disponibles pour une ville, catégorie et période (sans réservation chevauchante)
+    @GetMapping("/disponibles")
+    public List<Vehicule> findVehiculesDisponibles(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicle categorie,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return vehiculeService.findVehiculesDisponibles(ville, categorie, dateDebut, dateFin);
     }
 }
